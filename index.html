@@ -1,497 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Kuisang Lhamu Lama | Public Health Portfolio</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f8fafc;
-    color:#334155;
-    line-height:1.7;
-}
-
-.container{
-    width:90%;
-    max-width:1200px;
-    margin:auto;
-}
-
-header{
-    background:linear-gradient(135deg,#10b981,#34d399,#3b82f6);
-    color:white;
-    padding:120px 20px;
-}
-
-.site-menu{
-    position:relative;
-    display:flex;
-    justify-content:flex-end;
-    margin-bottom:24px;
-}
-
-.site-menu summary{
-    width:48px;
-    height:44px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border:1px solid rgba(255,255,255,.7);
-    border-radius:8px;
-    cursor:pointer;
-    list-style:none;
-}
-
-.site-menu summary::-webkit-details-marker{
-    display:none;
-}
-
-.menu-icon,
-.menu-icon::before,
-.menu-icon::after{
-    display:block;
-    width:22px;
-    height:2px;
-    background:white;
-}
-
-.menu-icon{
-    position:relative;
-}
-
-.menu-icon::before,
-.menu-icon::after{
-    position:absolute;
-    content:"";
-    left:0;
-}
-
-.menu-icon::before{
-    top:-7px;
-}
-
-.menu-icon::after{
-    top:7px;
-}
-
-.site-menu nav{
-    position:absolute;
-    top:calc(100% + 8px);
-    right:0;
-    z-index:1;
-    width:min(320px, calc(100vw - 40px));
-    padding:12px;
-    border-radius:10px;
-    background:white;
-    box-shadow:0 8px 20px rgba(0,0,0,.15);
-}
-
-.site-menu nav a{
-    display:block;
-    padding:10px 12px;
-    border-radius:6px;
-    color:#0f172a;
-    text-decoration:none;
-}
-
-.site-menu nav a img{
-    display:block;
-    width:100%;
-    height:auto;
-    margin-bottom:8px;
-    border-radius:4px;
-}
-
-.site-menu nav a:hover{
-    background:#f1f5f9;
-}
-
-.hero{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:40px;
-}
-
-.hero-text{
-    flex:1;
-    min-width:300px;
-}
-
-.hero-text h1{
-    font-size:4rem;
-    margin-bottom:15px;
-}
-
-.hero-text p{
-    font-size:1.3rem;
-    max-width:650px;
-}
-
-.photo-container{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
-
-.initials-circle{
-    width:250px;
-    height:250px;
-    border-radius:50%;
-    background:white;
-    color:#10b981;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:4.5rem;
-    font-weight:bold;
-    box-shadow:0 15px 40px rgba(0,0,0,.15);
-    border:8px solid rgba(255,255,255,.25);
-}
-
-section{
-    padding:80px 20px;
-}
-
-.section-title{
-    text-align:center;
-    font-size:2.3rem;
-    color:#0f172a;
-    margin-bottom:15px;
-}
-
-.section-line{
-    width:90px;
-    height:5px;
-    background:#facc15;
-    border-radius:20px;
-    margin:0 auto 50px;
-}
-
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-    margin-bottom:35px;
-}
-
-.stat-card{
-    background:white;
-    padding:25px;
-    border-radius:18px;
-    text-align:center;
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-    border-top:6px solid #facc15;
-}
-
-.stat-card h3{
-    color:#3b82f6;
-    margin-bottom:10px;
-}
-
-.about-card{
-    background:white;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-}
-
-.card-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:25px;
-}
-
-.card{
-    background:white;
-    padding:25px;
-    border-radius:18px;
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
-    transition:0.3s;
-}
-
-.card:hover{
-    transform:translateY(-8px);
-}
-
-.blue{
-    border-top:6px solid #3b82f6;
-}
-
-.green{
-    border-top:6px solid #10b981;
-}
-
-.yellow{
-    border-top:6px solid #facc15;
-}
-
-.week3{
-    background:#dbeafe;
-}
-
-.week4{
-    background:#dcfce7;
-}
-
-.week5{
-    background:#fef9c3;
-}
-
-.contact-box{
-    background:linear-gradient(135deg,#10b981,#3b82f6);
-    color:white;
-    padding:35px;
-    border-radius:20px;
-    text-align:center;
-    box-shadow:0 10px 25px rgba(0,0,0,.1);
-}
-
-.contact-box a{
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-footer{
-    text-align:center;
-    padding:25px;
-    background:#0f172a;
-    color:white;
-}
-
-@media(max-width:768px){
-
-.hero{
-    text-align:center;
-    justify-content:center;
-}
-
-.hero-text h1{
-    font-size:2.8rem;
-}
-
-.initials-circle{
-    width:180px;
-    height:180px;
-    font-size:3rem;
-}
-}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Public health portfolio of Kuisang Lhamu Lama, York College CUNY student.">
+  <title>Kuisang Lhamu Lama | Public Health Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #20352f;
+      --muted: #65756e;
+      --green: #315d4d;
+      --green-dark: #24483b;
+      --sage: #e8eee8;
+      --cream: #f8f8f3;
+      --paper: #ffffff;
+      --line: #e3e9e2;
+      --gold: #c5a66a;
+      --shadow: 0 18px 50px rgba(32, 53, 47, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248,248,243,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(227,233,226,.85);
+    }
+    .nav {
+      min-height: 74px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      font-family: "Playfair Display", serif; font-size: 1.2rem;
+      font-weight: 700; text-decoration: none; letter-spacing: .01em;
+    }
+    .navlinks { display: flex; align-items: center; gap: 27px; }
+    .navlinks a {
+      text-decoration: none; color: var(--muted);
+      font-size: .91rem; font-weight: 600; transition: color .2s;
+    }
+    .navlinks a:hover { color: var(--green); }
+    .navlinks .nav-cta {
+      color: white; background: var(--green); padding: 10px 17px;
+      border-radius: 999px;
+    }
+    .hero { padding: 76px 0 68px; }
+    .hero-panel {
+      background: var(--sage); border-radius: 28px; padding: 62px;
+      display: grid; grid-template-columns: 1.35fr .65fr;
+      align-items: center; gap: 44px; overflow: hidden;
+      position: relative;
+    }
+    .eyebrow {
+      color: var(--green); text-transform: uppercase; letter-spacing: .16em;
+      font-size: .74rem; font-weight: 700; margin: 0 0 17px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    h1 {
+      font-family: "Playfair Display", serif; font-size: clamp(2.7rem, 5vw, 4.5rem);
+      line-height: 1.08; letter-spacing: -.035em; margin-bottom: 20px;
+      max-width: 700px;
+    }
+    .hero-copy {
+      color: #53665e; font-size: 1.08rem; max-width: 650px;
+      margin: 0 0 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; font-size: .92rem; transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline { border: 1px solid #b8c8bd; color: var(--green-dark); background: rgba(255,255,255,.45); }
+    .portrait-wrap { display: flex; justify-content: center; position: relative; }
+    .portrait-ring {
+      width: min(270px, 100%); aspect-ratio: 1; padding: 10px;
+      border-radius: 50%; background: rgba(255,255,255,.72);
+      box-shadow: var(--shadow);
+    }
+    .portrait-ring img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      border-radius: 50%; border: 1px solid rgba(49,93,77,.12);
+    }
+    .section { padding: 62px 0; }
+    .section-heading { margin-bottom: 28px; }
+    .section-heading .eyebrow { margin-bottom: 8px; }
+    h2 {
+      font-family: "Playfair Display", serif; font-size: clamp(2rem, 3vw, 2.7rem);
+      line-height: 1.2; margin-bottom: 10px; letter-spacing: -.02em;
+    }
+    .section-intro { color: var(--muted); max-width: 700px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 22px; }
+    .panel, .info-card, .project-card, .skill-card, .contact-panel {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 20px; box-shadow: 0 8px 28px rgba(32,53,47,.035);
+    }
+    .panel { padding: 30px; }
+    .panel p { color: var(--muted); margin: 0 0 15px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .facts { display: grid; gap: 12px; }
+    .info-card { padding: 20px 22px; }
+    .info-card span {
+      display: block; color: var(--muted); font-size: .75rem;
+      text-transform: uppercase; letter-spacing: .12em; font-weight: 700;
+    }
+    .info-card strong { display: block; margin-top: 4px; font-size: 1.08rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 23px; }
+    .skill-icon {
+      width: 42px; height: 42px; border-radius: 13px;
+      display: grid; place-items: center; background: var(--sage);
+      color: var(--green); font-size: 1.15rem; margin-bottom: 15px;
+    }
+    .skill-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .skill-card p { color: var(--muted); font-size: .91rem; margin: 0; }
+    .projects { background: #f0f3ee; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card {
+      padding: 26px; display: flex; flex-direction: column; min-height: 190px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .project-tag {
+      display: inline-block; width: fit-content; color: var(--green);
+      background: var(--sage); border-radius: 999px; padding: 5px 10px;
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .project-card h3 {
+      font-family: "Playfair Display", serif; font-size: 1.35rem;
+      line-height: 1.25; margin-bottom: 9px;
+    }
+    .project-card p { color: var(--muted); font-size: .92rem; margin: 0 0 18px; }
+    .project-card a {
+      margin-top: auto; color: var(--green); font-weight: 700;
+      text-decoration: none; font-size: .9rem;
+    }
+    .project-card a:hover { text-decoration: underline; }
+    .contact-panel {
+      padding: 34px; display: flex; justify-content: space-between;
+      align-items: center; gap: 24px;
+    }
+    .contact-panel p { color: var(--muted); margin: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-links a {
+      color: var(--green); font-weight: 700; text-decoration: none;
+      border-bottom: 1px solid #b8c8bd;
+    }
+    footer { padding: 28px 0 36px; color: #7b8982; font-size: .84rem; text-align: center; }
+    @media (max-width: 760px) {
+      .nav { min-height: 66px; }
+      .navlinks { gap: 13px; }
+      .navlinks a { font-size: .8rem; }
+      .navlinks a:nth-child(2) { display: none; }
+      .hero { padding: 34px 0 42px; }
+      .hero-panel { grid-template-columns: 1fr; text-align: center; padding: 38px 24px; gap: 30px; }
+      .hero-copy { margin-left: auto; margin-right: auto; }
+      .actions { justify-content: center; }
+      .portrait-wrap { grid-row: 1; }
+      .portrait-ring { width: 190px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+      .section { padding: 44px 0; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .brand { font-size: 1rem; }
+      .navlinks { gap: 10px; }
+      .navlinks a { font-size: .75rem; }
+      .hero-panel { padding: 30px 19px; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-
-<div class="container">
-
-<details class="site-menu">
-<summary aria-label="Toggle navigation menu">
-<span class="menu-icon" aria-hidden="true"></span>
-</summary>
-<nav aria-label="Portfolio navigation">
-<a href="regression.html"><img src="table.png" alt="Regression output table">How smoking impacts mental distress</a>
-<a href="ttest.html">Does Your Writing Hand Perform Better Than Your Other Hand?</a>
-<a href="cross-sectional.html">Cross-Sectional Studies</a>
-<a href="survey.html">York Student Survey</a>
-<a href="final-memo.html">Final Memo</a>
-<a href="https://www.linkedin.com/in/kuisang-lama-5748aa300" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
-</nav>
-</details>
-
-<div class="hero">
-
-<div class="hero-text">
-
-<h1>Kuisang Lhamu Lama</h1>
-
-<p>
-Public Health student dedicated to disease prevention, community wellness, mental health awareness, and helping people live healthier lives through education and community programs.
-</p>
-
-</div>
-
-<div class="photo-container">
-<img src="profile-photo.jpg" alt="Kuisang Lhamu Lama" style="width:250px;height:250px;border-radius:50%;object-fit:cover;border:8px solid rgba(255,255,255,.25);box-shadow:0 15px 40px rgba(0,0,0,.15);">
-</div>
-
-</div>
-
-</div>
-
-</header>
-
-<section>
-
-<div class="container">
-
-<h2 class="section-title">About Me</h2>
-
-<div class="section-line"></div>
-
-<div class="stats">
-
-<div class="stat-card">
-<h3>Major</h3>
-<p>Public Health</p>
-</div>
-
-<div class="stat-card">
-<h3>Expected Graduation</h3>
-<p>2028</p>
-</div>
-
-<div class="stat-card">
-<h3>Career Goal</h3>
-<p>Health Educator</p>
-</div>
-
-</div>
-
-<div class="about-card">
-
-<p>
-I am a Public Health student expected to graduate in 2028. I chose public health because I want to teach people how to live healthier lives through community programs, help people become more aware of their health, and support communities during crises such as COVID-19.
-</p>
-
-<br>
-
-<p>
-The health issues I care most about are preventing disease in the community and promoting mental health awareness. My goal is to become a health educator who helps individuals and communities make informed decisions that improve their health and overall well-being.
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<div class="container">
-
-<h2 class="section-title">Skills</h2>
-
-<div class="section-line"></div>
-
-<div class="card-grid">
-
-<div class="card blue">
-<h3>💬 Communication</h3>
-<p>
-Continuously developing strong communication skills for public health education and outreach.
-</p>
-</div>
-
-<div class="card green">
-<h3>⏰ Time Management</h3>
-<p>
-Organizing responsibilities effectively while balancing academic and professional goals.
-</p>
-</div>
-
-<div class="card yellow">
-<h3>🤝 Empathy</h3>
-<p>
-Understanding and supporting the needs of individuals and communities.
-</p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<div class="container">
-
-<h2 class="section-title">
-PH 320 Portfolio — Applied Biostatistics in Public Health, York College CUNY
-</h2>
-
-<div class="section-line"></div>
-
-<div class="card-grid">
-
-<div class="card blue">
-<h3>Smoking and mental distress</h3>
-<p><a href="regression.html">How smoking impacts mental distress</a></p>
-</div>
-
-<div class="card blue">
-<h3>Does Your Writing Hand Perform Better Than Your Other Hand?</h3>
-<p><a href="ttest.html">View the three t-tests and results</a></p>
-</div>
-
-<div class="card blue">
-<h3>Cross-Sectional Studies</h3>
-<p><a href="cross-sectional.html">Read my cross-sectional study analysis</a></p>
-</div>
-
-<div class="card blue">
-<h3>York Student Survey</h3>
-<p><a href="survey.html">Read my Week 11 survey analysis</a></p>
-</div>
-
-<div class="card blue">
-<h3>Final Memo</h3>
-<p><a href="final-memo.html">Read my memo to the Counseling Center</a></p>
-</div>
-
-<div class="card blue">
-<h3>LinkedIn</h3>
-<p><a href="https://www.linkedin.com/in/kuisang-lama-5748aa300" target="_blank" rel="noopener noreferrer">View my LinkedIn profile</a></p>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section>
-
-<div class="container">
-
-<h2 class="section-title">Contact</h2>
-
-<div class="section-line"></div>
-
-<div class="contact-box">
-
-<p>
-<strong>Email:</strong>
-<a href="mailto:kunsang558@gmail.com">kunsang558@gmail.com</a>
-</p>
-
-<p>
-<strong>LinkedIn:</strong>
-<a href="https://www.linkedin.com/in/kuisang-lama-5748aa300" target="_blank" rel="noopener noreferrer">Kuisang Lama</a>
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<footer>
-<p>© 2026 Kuisang Lhamu Lama | Public Health Portfolio</p>
-</footer>
-
+  <div class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">Kuisang Lhamu Lama</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Portfolio</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-panel">
+          <div>
+            <p class="eyebrow">Public Health · York College, CUNY</p>
+            <h1>Building healthier communities through education.</h1>
+            <p class="hero-copy">
+              I’m Kuisang Lhamu Lama, a Public Health student interested in disease prevention,
+              community wellness, and mental health awareness. I hope to help people make
+              informed health decisions through education and community programs.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#projects">Explore my work</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/kuisang-lama-5748aa300" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a>
+            </div>
+          </div>
+          <div class="portrait-wrap">
+            <div class="portrait-ring">
+              <img src="profile-photo.jpg" alt="Portrait of Kuisang Lhamu Lama">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2>Purpose, learning, and community.</h2>
+          <p class="section-intro">My interests are rooted in helping individuals and communities understand health and feel supported.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I chose public health because I want to teach people how to live healthier lives,
+              increase awareness about important health issues, and support communities during
+              challenging times, including public health emergencies.
+            </p>
+            <p>
+              I am especially interested in disease prevention and mental health awareness.
+              My career goal is to become a health educator who helps people make informed
+              decisions that improve their health and overall well-being.
+            </p>
+          </div>
+          <div class="facts">
+            <div class="info-card"><span>Major</span><strong>Public Health</strong></div>
+            <div class="info-card"><span>Expected graduation</span><strong>2028</strong></div>
+            <div class="info-card"><span>Career goal</span><strong>Health Educator</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Strengths in progress</p>
+          <h2>Skills I bring to public health.</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">✦</div>
+            <h3>Communication</h3>
+            <p>Developing clear communication skills for health education, outreach, and community engagement.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">◷</div>
+            <h3>Time Management</h3>
+            <p>Organizing responsibilities and managing priorities while balancing academic and professional goals.</p>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">♡</div>
+            <h3>Empathy</h3>
+            <p>Listening to people and recognizing the different needs and experiences within communities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Selected coursework</p>
+          <h2>PH 320 · Applied Biostatistics in Public Health</h2>
+          <p class="section-intro">A selection of course projects and analyses completed at York College, CUNY.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-tag">Regression analysis</span>
+            <h3>Smoking and Mental Distress</h3>
+            <p>Exploring the relationship between smoking and mental distress using regression analysis.</p>
+            <a href="regression.html">View analysis →</a>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">T-tests</span>
+            <h3>Does Your Writing Hand Perform Better?</h3>
+            <p>Comparing results from three t-tests and interpreting what the data can tell us.</p>
+            <a href="ttest.html">View t-test results →</a>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">Study design</span>
+            <h3>Cross-Sectional Studies</h3>
+            <p>Reviewing cross-sectional research and its role in understanding public health questions.</p>
+            <a href="cross-sectional.html">Read study analysis →</a>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">Survey analysis</span>
+            <h3>York Student Survey</h3>
+            <p>Analyzing a pilot student survey and reflecting on data cleaning, findings, and limitations.</p>
+            <a href="survey.html">Explore survey project →</a>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">Public health communication</span>
+            <h3>Final Memo to the Counseling Center</h3>
+            <p>Communicating survey findings, limitations, and possible next steps to a campus audience.</p>
+            <a href="final-memo.html">Read the memo →</a>
+          </article>
+          <article class="project-card">
+            <span class="project-tag">Professional profile</span>
+            <h3>LinkedIn</h3>
+            <p>Connect with me and view my professional updates and public health learning.</p>
+            <a href="https://www.linkedin.com/in/kuisang-lama-5748aa300" target="_blank" rel="noopener noreferrer">Visit my LinkedIn profile ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Let’s connect.</h2>
+            <p>Thank you for taking the time to explore my public health portfolio.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:kunsang558@gmail.com">Email me</a>
+            <a href="https://www.linkedin.com/in/kuisang-lama-5748aa300" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Kuisang Lhamu Lama · Public Health Portfolio</div>
+  </footer>
 </body>
 </html>
